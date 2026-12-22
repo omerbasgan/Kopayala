@@ -1,0 +1,1884 @@
+const VERSION = "GSHD V13.1 GLOBAL STABLE";
+
+const DAY = 86400000;
+const LIMIT = 72 * 3600000;
+const MAX_PLAYERS = 10;
+
+const HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Content-Type": "application/json; charset=utf-8"
+};
+
+/* ULKELER */
+
+const COUNTRIES = {
+  TR: ["Türkiye", "🇹🇷", "tr"],
+  GB: ["İngiltere", "🇬🇧", "en"],
+  IT: ["İtalya", "🇮🇹", "it"],
+  FR: ["Fransa", "🇫🇷", "fr"],
+  DE: ["Almanya", "🇩🇪", "de"],
+  ES: ["İspanya", "🇪🇸", "es"],
+  PT: ["Portekiz", "🇵🇹", "pt"],
+  NL: ["Hollanda", "🇳🇱", "nl"],
+  BR: ["Brezilya", "🇧🇷", "pt"],
+  AR: ["Arjantin", "🇦🇷", "es"],
+  INT: ["Uluslararası", "🌍", "und"]
+};
+
+/* BASIN KAYNAKLARI */
+
+const PUBLISHERS = {
+  "fotomac.com.tr": ["Fotomaç", "TR"],
+  "fanatik.com.tr": ["Fanatik", "TR"],
+  "aspor.com.tr": ["A Spor", "TR"],
+  "sporx.com": ["Sporx", "TR"],
+  "ntvspor.net": ["NTV Spor", "TR"],
+  "trtspor.com.tr": ["TRT Spor", "TR"],
+  "ajansspor.com": ["Ajansspor", "TR"],
+  "hurriyet.com.tr": ["Hürriyet", "TR"],
+  "milliyet.com.tr": ["Milliyet", "TR"],
+  "sabah.com.tr": ["Sabah", "TR"],
+  "haber7.com": ["Haber7", "TR"],
+  "haberturk.com": ["Habertürk", "TR"],
+  "sozcu.com.tr": ["Sözcü", "TR"],
+  "takvim.com.tr": ["Takvim", "TR"],
+  "galatasaray.org": ["Galatasaray", "TR"],
+
+  "gazzetta.it": ["La Gazzetta dello Sport", "IT"],
+  "gianlucadimarzio.com": ["Di Marzio", "IT"],
+  "sport.sky.it": ["Sky Sport Italia", "IT"],
+  "tuttosport.com": ["Tuttosport", "IT"],
+  "calciomercato.com": ["Calciomercato", "IT"],
+  "corrieredellosport.it": ["Corriere dello Sport", "IT"],
+  "tuttomercatoweb.com": ["TuttoMercatoWeb", "IT"],
+
+  "skysports.com": ["Sky Sports", "GB"],
+  "bbc.com": ["BBC Sport", "GB"],
+  "bbc.co.uk": ["BBC Sport", "GB"],
+  "theguardian.com": ["The Guardian", "GB"],
+  "theathletic.com": ["The Athletic", "GB"],
+  "talksport.com": ["TalkSPORT", "GB"],
+  "dailymail.co.uk": ["Daily Mail", "GB"],
+  "mirror.co.uk": ["Mirror", "GB"],
+
+  "lequipe.fr": ["L'Équipe", "FR"],
+  "footmercato.net": ["Foot Mercato", "FR"],
+  "rmcsport.bfmtv.com": ["RMC Sport", "FR"],
+
+  "bild.de": ["Bild", "DE"],
+  "kicker.de": ["Kicker", "DE"],
+  "sport1.de": ["Sport1", "DE"],
+  "transfermarkt.de": ["Transfermarkt", "DE"],
+
+  "marca.com": ["Marca", "ES"],
+  "as.com": ["AS", "ES"],
+  "mundodeportivo.com": ["Mundo Deportivo", "ES"],
+  "sport.es": ["Sport", "ES"],
+
+  "abola.pt": ["A Bola", "PT"],
+  "record.pt": ["Record", "PT"],
+  "ojogo.pt": ["O Jogo", "PT"],
+
+  "telegraaf.nl": ["De Telegraaf", "NL"],
+  "vi.nl": ["Voetbal International", "NL"],
+  "voetbalprimeur.nl": ["VoetbalPrimeur", "NL"],
+
+  "ge.globo.com": ["Globo Esporte", "BR"],
+  "uol.com.br": ["UOL Esporte", "BR"],
+
+  "ole.com.ar": ["Olé", "AR"],
+  "tycsports.com": ["TyC Sports", "AR"],
+
+  "fabrizioromano.com": ["Fabrizio Romano", "INT"]
+};
+
+/* METIN TEMIZLEME */
+
+function norm(s = "") {
+  return String(s || "")
+    .toLocaleLowerCase("tr")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/ı/g, "i")
+    .replace(/[^\p{L}\p{N} ]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function has(text, name) {
+  return (" " + norm(text) + " ")
+    .includes(" " + norm(name) + " ");
+}
+
+/* RSS ADRESLERI */
+
+function google(q, country = "TR") {
+
+  const lang = COUNTRIES[country][2];
+
+  return "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(q + " when:3d") +
+    "&hl=" + lang +
+    "&gl=" + country +
+    "&ceid=" + country + ":" + lang;
+}
+
+function bing(q) {
+  return "https://www.bing.com/news/search?q=" +
+    encodeURIComponent(q) +
+    "&format=rss&setlang=tr-TR";
+}
+
+/* GLOBAL TARAMA */
+
+const SOURCES = [
+
+  ["Türkiye Transfer", "TR",
+    google("Galatasaray transfer", "TR")],
+
+  ["Türkiye Adaylar", "TR",
+    google("Galatasaray transfer adayları", "TR")],
+
+  ["Bing Transfer", "TR",
+    bing("Galatasaray transfer")],
+
+  ["Fotomaç", "TR",
+    "https://www.fotomac.com.tr/rss/galatasaray.xml"],
+
+  ["İngiltere", "GB",
+    google("Galatasaray transfer rumours", "GB")],
+
+  ["İtalya", "IT",
+    google("Galatasaray calciomercato", "IT")],
+
+  ["Di Marzio", "IT",
+    google("Galatasaray site:gianlucadimarzio.com", "IT")],
+
+  ["Fransa", "FR",
+    google("Galatasaray mercato", "FR")],
+
+  ["Almanya", "DE",
+    google("Galatasaray Transfer Gerüchte", "DE")],
+
+  ["İspanya", "ES",
+    google("Galatasaray fichajes", "ES")],
+
+  ["Portekiz", "PT",
+    google("Galatasaray transferências", "PT")],
+
+  ["Hollanda", "NL",
+    google("Galatasaray transfer geruchten", "NL")],
+
+  ["Brezilya", "BR",
+    google("Galatasaray mercado da bola", "BR")],
+
+  ["Arjantin", "AR",
+    google("Galatasaray fichajes", "AR")],
+
+  ["Romano", "GB",
+    google("Galatasaray Fabrizio Romano", "GB")],
+
+  ["Ornstein", "GB",
+    google("Galatasaray David Ornstein", "GB")]
+
+];
+
+/* FUTBOLCU ISIMLERI */
+
+const ALIASES = {
+  "Osimhen": "Victor Osimhen",
+  "Sane": "Leroy Sané",
+  "Icardi": "Mauro Icardi",
+  "Torreira": "Lucas Torreira",
+  "Lemina": "Mario Lemina",
+  "Sallai": "Roland Sallai",
+  "Sara": "Gabriel Sara",
+  "Beraldo": "Lucas Beraldo",
+  "Zeze": "Nathan Zézé",
+  "Ugochukwu": "Lesley Ugochukwu",
+  "Noa Lang": "Noa Lang",
+  "Zini": "Zini",
+  "Singo": "Wilfried Singo",
+  "Boey": "Sacha Boey",
+  "Lookman": "Ademola Lookman",
+  "Zirkzee": "Joshua Zirkzee",
+  "Dybala": "Paulo Dybala",
+  "Chiesa": "Federico Chiesa",
+  "Nkunku": "Christopher Nkunku",
+  "Goretzka": "Leon Goretzka",
+  "Kimmich": "Joshua Kimmich",
+  "Morata": "Álvaro Morata",
+  "Skriniar": "Milan Škriniar",
+  "Ziyech": "Hakim Ziyech",
+  "Zaniolo": "Nicolò Zaniolo",
+  "Neymar": "Neymar",
+  "Casemiro": "Casemiro",
+  "Raphinha": "Raphinha",
+  "Rodrygo": "Rodrygo",
+  "Rashford": "Marcus Rashford",
+  "Kolo Muani": "Randal Kolo Muani",
+  "Batrakov": "Aleksey Batrakov"
+};
+
+/* ENGELLENEN ISIMLER */
+
+const BLOCKED = new Set([
+  "okan buruk",
+  "dursun ozbek",
+  "abdullah kavukcu",
+  "ibrahim hatipoglu",
+  "erden timur",
+  "fatih terim",
+  "serdal adali",
+  "hasan arat",
+  "ahmet nur cebi",
+  "ali koc",
+  "aziz yildirim",
+  "sadettin saran",
+  "fabrizio romano",
+  "david ornstein",
+  "gianluca di marzio",
+  "yagiz sabuncuoglu",
+  "ertan suzgun",
+  "ali naci kucuk",
+  "nevzat dindar",
+  "haluk yurekli",
+  "gokhan dinc",
+  "acun ilicali",
+  "ahmet cakar"
+]);
+
+const STOP = new Set(`
+galatasaray cimbom aslan
+transfer transferi transferde
+son dakika flas bomba
+yeni sezon sari kirmizi kirmizili
+turkiye istanbul avrupa
+super lig sampiyonlar ligi
+fenerbahce besiktas trabzonspor
+basaksehir samsunspor goztepe
+baskan baskani yonetici
+yonetim teknik direktor
+gazeteci muhabir
+fabrizio romano david ornstein
+gianluca marzio
+okan buruk dursun ozbek
+fanatik fotomac sporx
+ntv trt spor haber haberleri
+real madrid manchester united city
+barcelona bayern munich munih
+chelsea liverpool arsenal
+paris saint germain
+juventus milan inter napoli
+benfica porto ajax roma atletico
+burnley como schalke
+breaking news official exclusive
+report update
+buyuk mujde gelisme
+resmi teklif imza
+futbol futbolcu oyuncu
+hedef liste belli oldu
+iste karar dunya
+rams park
+sky sports sport football
+mercato calciomercato
+gazzetta dello
+foot marca bild kicker
+fichajes transfermarkt
+daily mail guardian
+`.trim().split(/\s+/));
+
+/* TRANSFER KELIMELERI */
+
+const TRANSFER_WORDS = [
+  "transfer",
+  "teklif",
+  "gorusme",
+  "imza",
+  "ayril",
+  "veda",
+  "hedef",
+  "talip",
+  "kiralik",
+  "bonservis",
+  "takviye",
+  "donus",
+  "offer",
+  "talks",
+  "signing",
+  "interested",
+  "target",
+  "linked",
+  "deal",
+  "mercato",
+  "calciomercato",
+  "trattativa",
+  "accordo",
+  "prestito",
+  "fichaje",
+  "traspaso",
+  "contratacion",
+  "gerucht",
+  "wechsel",
+  "verpflichtung",
+  "transfert",
+  "recrutement",
+  "negociation",
+  "contratacao",
+  "negociacao",
+  "interesse",
+  "versterking",
+  "fichar"
+];
+
+function transferMatch(text) {
+
+  const t = norm(text);
+
+  return TRANSFER_WORDS.some(
+    word => t.includes(word)
+  );
+}
+
+/* HTTP BAGLANTISI */
+
+async function get(url, timeout = 5500) {
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    timeout
+  );
+
+  try {
+
+    const response = await fetch(url, {
+      signal: controller.signal,
+      redirect: "follow",
+      headers: {
+        "User-Agent":
+          "GSHDTransfer/13.1 (Galatasaray News Reader)",
+        "Accept": "*/*"
+      }
+    });
+
+    if (!response.ok) {
+      throw Error("HTTP " + response.status);
+    }
+
+    return await response.text();
+
+  } finally {
+
+    clearTimeout(timer);
+
+  }
+}
+
+/* RSS OKUYUCU */
+
+function decode(s = "") {
+
+  return String(s)
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (m, n) => {
+      try {
+        return String.fromCodePoint(Number(n));
+      } catch {
+        return m;
+      }
+    })
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function tag(xml, name) {
+
+  const regex = new RegExp(
+    "<" + name +
+    "(?:\\s[^>]*)?>([\\s\\S]*?)</" +
+    name + ">",
+    "i"
+  );
+
+  return decode(
+    xml.match(regex)?.[1] || ""
+  );
+}
+
+/* HABER BAGLANTISI */
+
+function realURL(link) {
+
+  try {
+
+    const u = new URL(link);
+
+    if (
+      u.hostname === "bing.com" ||
+      u.hostname.endsWith(".bing.com")
+    ) {
+
+      const target = u.searchParams.get("url");
+
+      if (target && /^https?:\/\//i.test(target)) {
+        return target;
+      }
+
+    }
+
+  } catch {}
+
+  return link;
+}
+
+/* GERCEK YAYINCI */
+
+function sourceInfo(link, sourceURL, raw, fallback) {
+
+  let domain = "";
+
+  for (const value of [sourceURL, link]) {
+
+    try {
+
+      const host = new URL(value).hostname
+        .replace(/^www\./, "");
+
+      if (!/google\.|bing\./.test(host)) {
+        if (!domain) domain = host;
+      }
+
+      for (const [key, info] of Object.entries(PUBLISHERS)) {
+
+        if (
+          host === key ||
+          host.endsWith("." + key)
+        ) {
+
+          return {
+            source: info[0],
+            country: info[1],
+            domain: key
+          };
+
+        }
+
+      }
+
+    } catch {}
+
+  }
+
+  for (const [key, info] of Object.entries(PUBLISHERS)) {
+
+    if (raw && norm(raw) === norm(info[0])) {
+
+      return {
+        source: info[0],
+        country: info[1],
+        domain: key
+      };
+
+    }
+
+  }
+
+  let country = "INT";
+
+  if (domain.endsWith(".tr")) country = "TR";
+  else if (domain.endsWith(".it")) country = "IT";
+  else if (domain.endsWith(".fr")) country = "FR";
+  else if (domain.endsWith(".de")) country = "DE";
+  else if (domain.endsWith(".es")) country = "ES";
+  else if (domain.endsWith(".pt")) country = "PT";
+  else if (domain.endsWith(".nl")) country = "NL";
+  else if (domain.endsWith(".uk")) country = "GB";
+  else if (domain.endsWith(".br")) country = "BR";
+  else if (domain.endsWith(".ar")) country = "AR";
+
+  return {
+    source: raw || domain || fallback,
+    country,
+    domain
+  };
+}
+
+/* MUHABIR RADARI */
+
+function reporters(text) {
+
+  const t = norm(text);
+  const result = [];
+
+  if (t.includes("fabrizio romano")) {
+    result.push("Fabrizio Romano");
+  }
+
+  if (t.includes("david ornstein")) {
+    result.push("David Ornstein");
+  }
+
+  if (t.includes("di marzio")) {
+    result.push("Gianluca Di Marzio");
+  }
+
+  if (t.includes("yagiz sabuncuoglu")) {
+    result.push("Yağız Sabuncuoğlu");
+  }
+
+  if (t.includes("ertan suzgun")) {
+    result.push("Ertan Süzgün");
+  }
+
+  if (t.includes("ali naci kucuk")) {
+    result.push("Ali Naci Küçük");
+  }
+
+  return result;
+}
+
+/* GALATASARAY FILTRESI */
+
+function isGala(title, description) {
+
+  const t = norm(title);
+
+  if (!/galatasaray|cimbom|sari kirmizili/.test(t)) {
+    return false;
+  }
+
+  if (
+    /mac ozeti|puan durumu|gazete mansetleri|transfer gunlugu/.test(t)
+  ) {
+    return false;
+  }
+
+  return transferMatch(title + " " + description);
+}
+
+/* RSS HABER TARAMASI */
+
+async function feed(config) {
+
+  const [name, queryCountry, url] = config;
+
+  try {
+
+    const xml = await get(url);
+
+    if (!/<rss|<channel/i.test(xml)) {
+      throw Error("RSS bulunamadı");
+    }
+
+    const items = xml.match(
+      /<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi
+    ) || [];
+
+    const news = [];
+
+    for (const item of items.slice(0, 35)) {
+
+      let title = tag(item, "title");
+
+      const description = tag(
+        item, "description"
+      );
+
+      const rawSource = tag(item, "source");
+
+      const sourceURL = decode(
+        item.match(
+          /<source\b[^>]*url=["']([^"']+)["']/i
+        )?.[1] || ""
+      );
+
+      if (
+        rawSource &&
+        title.endsWith(" - " + rawSource)
+      ) {
+
+        title = title.slice(
+          0, -(rawSource.length + 3)
+        );
+
+      }
+
+      if (!isGala(title, description)) continue;
+
+      const time = Date.parse(
+        tag(item, "pubDate")
+      );
+
+      if (!Number.isFinite(time)) continue;
+
+      if (
+        Date.now() - time > LIMIT ||
+        time > Date.now() + 3600000
+      ) continue;
+
+      const link = realURL(
+        tag(item, "link")
+      );
+
+      if (!/^https?:\/\//i.test(link)) continue;
+
+      const info = sourceInfo(
+        link,
+        sourceURL,
+        rawSource,
+        name
+      );
+
+      const country = COUNTRIES[info.country] ||
+        COUNTRIES.INT;
+
+      const journalists = reporters(
+        title + " " + description + " " + info.source
+      );
+
+      news.push({
+
+        title,
+        originalTitle: title,
+        description: description.slice(0, 700),
+
+        url: link,
+        date: new Date(time).toISOString(),
+
+        source: info.source,
+        sourceName: info.source,
+        domain: info.domain,
+
+        country: info.country,
+        countryName: country[0],
+        flag: country[1],
+        language: country[2],
+
+        translated: false,
+
+        reporters: journalists,
+
+        romano: journalists.includes(
+          "Fabrizio Romano"
+        )
+
+      });
+
+    }
+
+    return {
+      name,
+      country: queryCountry,
+      status: "OK",
+      count: news.length,
+      error: "",
+      news
+    };
+
+  } catch (e) {
+
+    return {
+      name,
+      country: queryCountry,
+      status: "ERROR",
+      count: 0,
+      error: String(e.message || e),
+      news: []
+    };
+
+  }
+}
+
+async function allFeeds() {
+
+  const result = [];
+
+  for (let i = 0; i < SOURCES.length; i += 4) {
+
+    result.push(
+      ...await Promise.all(
+        SOURCES.slice(i, i + 4).map(feed)
+      )
+    );
+
+  }
+
+  return result;
+}
+
+/* HABER LINKINDEN ISIM */
+
+function urlText(link) {
+
+  try {
+
+    return decodeURIComponent(
+      new URL(link).pathname
+    ).replace(/[-_/]/g, " ");
+
+  } catch {
+
+    return "";
+
+  }
+}
+
+/* FUTBOLCU ISIM TESPITI */
+
+function extract(article) {
+
+  const result = new Map();
+
+  function add(name, weight) {
+
+    const key = norm(name);
+
+    if (!key || BLOCKED.has(key)) return;
+
+    const old = result.get(key);
+
+    if (!old || weight > old.weight) {
+
+      result.set(key, {
+        name,
+        weight
+      });
+
+    }
+  }
+
+  const full =
+    article.title + " " +
+    article.description + " " +
+    urlText(article.url);
+
+  for (const [alias, name] of Object.entries(ALIASES)) {
+
+    if (has(full, alias)) {
+
+      add(
+        name,
+        has(article.title, alias) ? 12 : 6
+      );
+
+    }
+
+  }
+
+  function scan(text, weight) {
+
+    const clean = String(text || "")
+      .replace(/[’'][\p{L}]+/gu, "");
+
+    for (const part of clean.split(/[.!?,;:|()[\]–—]/)) {
+
+      const words = part.match(
+        /\p{L}[\p{L}-]*/gu
+      ) || [];
+
+      for (let i = 0; i < words.length; i++) {
+
+        for (const len of [2, 3]) {
+
+          const group = words.slice(i, i + len);
+
+          if (
+            group.length === len &&
+            group.every(w =>
+              /^\p{Lu}/u.test(w) &&
+              w.length >= 2 &&
+              !STOP.has(norm(w))
+            )
+          ) {
+
+            add(group.join(" "), weight);
+
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+
+  scan(article.title, 8);
+  scan(article.description, 2);
+
+  return [...result.values()];
+}
+
+/* MEVKI CEVIRISI */
+
+function positionTR(s = "") {
+
+  const p = norm(s);
+
+  if (/goalkeeper/.test(p))
+    return "Kaleci";
+
+  if (/centre back|center back|central defender/.test(p))
+    return "Stoper";
+
+  if (/right back|right wing back/.test(p))
+    return "Sağ Bek";
+
+  if (/left back|left wing back/.test(p))
+    return "Sol Bek";
+
+  if (/defensive midfield/.test(p))
+    return "Ön Libero";
+
+  if (/attacking midfield/.test(p))
+    return "On Numara";
+
+  if (/central midfield/.test(p))
+    return "Merkez Orta Saha";
+
+  if (/right wing/.test(p))
+    return "Sağ Kanat";
+
+  if (/left wing/.test(p))
+    return "Sol Kanat";
+
+  if (/striker|centre forward|center forward/.test(p))
+    return "Santrfor";
+
+  if (/forward|attacker/.test(p))
+    return "Forvet";
+
+  if (/midfield/.test(p))
+    return "Orta Saha";
+
+  if (/defender|defence/.test(p))
+    return "Defans";
+
+  if (/wing/.test(p))
+    return "Kanat";
+
+  return s;
+}
+
+function cleanClub(s = "") {
+
+  return String(s)
+    .replace(/^.*?\bclub\s+/i, "")
+    .replace(/\s+and the.*$/i, "")
+    .replace(/\s+on loan.*$/i, "")
+    .trim();
+}
+
+function profile(data) {
+
+  return {
+    name: "",
+    club: "",
+    position: "",
+    image: "",
+    nationality: "",
+    birth: "",
+    height: "",
+    verified: true,
+    verifiedBy: "",
+    ...data
+  };
+}
+
+/* WIKIPEDIA DOGRULAMA */
+
+async function wiki(name) {
+
+  try {
+
+    const params = new URLSearchParams({
+
+      action: "query",
+      generator: "search",
+
+      gsrsearch: '"' + name + '" footballer',
+      gsrlimit: "5",
+
+      prop: "pageimages|pageterms|extracts",
+
+      piprop: "thumbnail",
+      pithumbsize: "600",
+
+      wbptterms: "description",
+
+      exintro: "1",
+      explaintext: "1",
+      exsentences: "3",
+
+      format: "json"
+
+    });
+
+    const data = JSON.parse(
+
+      await get(
+        "https://en.wikipedia.org/w/api.php?" +
+        params
+      )
+
+    );
+
+    for (const page of Object.values(
+      data.query?.pages || {}
+    )) {
+
+      const playerName = String(page.title || "")
+        .replace(/\s*\([^)]*\)/g, "")
+        .trim();
+
+      if (norm(playerName) !== norm(name))
+        continue;
+
+      if (BLOCKED.has(norm(playerName)))
+        continue;
+
+      const description =
+        page.terms?.description?.[0] || "";
+
+      if (!/footballer|soccer player/i.test(description))
+        continue;
+
+      if (/former|retired|coach|manager|president|chairman|agent/i.test(description))
+        continue;
+
+      const intro = page.extract || "";
+
+      const match = intro.match(
+        /plays as (?:an? )?([^.;]{2,65}?) for (?:the )?([^.;]{2,90})/i
+      );
+
+      let position = "";
+      let club = "";
+
+      if (match) {
+
+        position = positionTR(match[1]);
+
+        club = cleanClub(
+          match[2].split(/\s+and\s+/i)[0]
+        );
+
+      }
+
+      if (!club) {
+
+        const clubMatch = intro.match(
+          /plays for (?:the )?([^.;]{2,90})/i
+        );
+
+        if (clubMatch) {
+
+          club = cleanClub(
+            clubMatch[1].split(/\s+and\s+/i)[0]
+          );
+
+        }
+
+      }
+
+      return profile({
+
+        name: playerName,
+        club,
+        position,
+
+        image: page.thumbnail?.source || "",
+
+        verifiedBy: "Wikipedia"
+
+      });
+
+    }
+
+  } catch {}
+
+  return null;
+}
+
+/* THESPORTSDB ALTERNATIF */
+
+async function sports(name) {
+
+  try {
+
+    const url =
+      "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=" +
+      encodeURIComponent(name);
+
+    const data = JSON.parse(
+      await get(url, 3000)
+    );
+
+    const player = (data.player || []).find(p =>
+
+      norm(p.strPlayer) === norm(name) &&
+
+      norm(p.strSport) === "soccer" &&
+
+      !BLOCKED.has(norm(p.strPlayer)) &&
+
+      /goalkeeper|defender|back|midfield|wing|forward|striker|attacker/i.test(
+        p.strPosition || ""
+      ) &&
+
+      !/retired|coach|manager/i.test(
+        p.strPosition || ""
+      )
+
+    );
+
+    if (!player) return null;
+
+    return profile({
+
+      name: player.strPlayer,
+
+      club: cleanClub(player.strTeam),
+
+      position: positionTR(player.strPosition),
+
+      image: player.strCutout ||
+        player.strThumb || "",
+
+      nationality: player.strNationality || "",
+
+      birth: player.dateBorn || "",
+
+      height: player.strHeight || "",
+
+      verifiedBy: "TheSportsDB"
+
+    });
+
+  } catch {
+
+    return null;
+
+  }
+}
+
+/* CACHE SISTEMI */
+
+async function read(key) {
+
+  try {
+
+    const response = await caches.default.match(
+      new Request(key)
+    );
+
+    return response
+      ? await response.json()
+      : null;
+
+  } catch {
+
+    return null;
+
+  }
+}
+
+async function save(key, data, seconds) {
+
+  try {
+
+    await caches.default.put(
+
+      new Request(key),
+
+      new Response(JSON.stringify(data), {
+
+        headers: {
+
+          "Content-Type": "application/json",
+
+          "Cache-Control":
+            "public, max-age=" + seconds
+
+        }
+
+      })
+
+    );
+
+  } catch {}
+
+}
+
+async function findPlayer(name, origin, ctx) {
+
+  const key = origin +
+    "/profile105?name=" +
+    encodeURIComponent(norm(name));
+
+  const cached = await read(key);
+
+  if (cached?.verified) return cached;
+
+  let player = await wiki(name);
+
+  if (!player) {
+
+    player = await sports(name);
+
+  }
+
+  if (
+    !player ||
+    BLOCKED.has(norm(player.name))
+  ) {
+
+    return null;
+
+  }
+
+  ctx.waitUntil(
+    save(key, player, 259200)
+  );
+
+  return player;
+}
+
+/* GELEN TRANSFER FILTRESI */
+
+function direction(player, article) {
+
+  const t = norm(
+    article.title + " " +
+    article.description
+  );
+
+  const club = norm(player.club);
+
+  if (club.includes("galatasaray")) {
+    return null;
+  }
+
+  if (
+    /sozlesme uzat|sozlesme yenile|contract renewal/.test(t)
+  ) {
+    return null;
+  }
+
+  if (
+    /leave galatasaray|galatasaray dan ayril|galatasaray dan gidiyor|galatasaray dan ayrilik/.test(t)
+  ) {
+    return null;
+  }
+
+  if (!transferMatch(t)) {
+    return null;
+  }
+
+  return "in";
+}
+
+/* TRANSFER HABER PUANI */
+
+function score(text) {
+
+  const t = norm(text);
+
+  if (
+    /anlasma saglanamadi|anlasamadi|anlasma yok|yalanladi|yalanlandi|vazgecti|reddetti|reddedildi|olumsuz|denied|rejected|no agreement|deal off|ilgilenmiyor/.test(t)
+  ) {
+    return 5;
+  }
+
+  if (
+    /anlasma saglandi|el sikisti|here we go|deal agreed|agreement reached|imzayi atti|accordo raggiunto/.test(t)
+  ) {
+    return 95;
+  }
+
+  if (
+    /saglik kontrol|imzaya yakin|imza icin|son asama|medical scheduled/.test(t)
+  ) {
+    return 85;
+  }
+
+  if (
+    /resmi teklif|teklif yapti|teklif sundu|official offer/.test(t)
+  ) {
+    return 75;
+  }
+
+  if (
+    /teklif|gorusme|pazarlik|temas|talks|offer|trattativa|negociation|negociacao/.test(t)
+  ) {
+    return 60;
+  }
+
+  if (
+    /istiyor|devrede|ilgi|pesinde|takibi|interested|interesse/.test(t)
+  ) {
+    return 45;
+  }
+
+  if (
+    /aday|hedef|radar|liste|target|linked/.test(t)
+  ) {
+    return 25;
+  }
+
+  return 10;
+}
+
+function status(p) {
+
+  if (p <= 5)
+    return "OLUMSUZ GELİŞME";
+
+  if (p >= 95)
+    return "ANLAŞMA İDDİASI";
+
+  if (p >= 85)
+    return "İMZA AŞAMASI İDDİASI";
+
+  if (p >= 75)
+    return "TEKLİF İDDİASI";
+
+  if (p >= 60)
+    return "GÖRÜŞME İDDİASI";
+
+  if (p >= 45)
+    return "TRANSFER İLGİSİ";
+
+  if (p >= 25)
+    return "TRANSFER ADAYI";
+
+  return "TRANSFER İDDİASI";
+}
+
+/* ANA GLOBAL MOTOR */
+
+async function collect(origin, ctx) {
+
+  const feeds = await allFeeds();
+
+  const allNews = feeds.flatMap(
+    f => f.news
+  );
+
+  const news = [...new Map(
+
+    allNews.map(n => [
+
+      norm(n.originalTitle) +
+      "|" + norm(n.source),
+
+      n
+
+    ])
+
+  ).values()]
+
+    .sort(
+      (a, b) =>
+        Date.parse(b.date) -
+        Date.parse(a.date)
+    )
+
+    .slice(0, 120);
+
+  const candidates = new Map();
+
+  for (const article of news) {
+
+    for (const item of extract(article)) {
+
+      const key = norm(item.name);
+
+      if (!candidates.has(key)) {
+
+        candidates.set(key, {
+
+          name: item.name,
+
+          weight: 0,
+
+          articles: []
+
+        });
+
+      }
+
+      const candidate = candidates.get(key);
+
+      if (!candidate.articles.includes(article)) {
+
+        candidate.articles.push(article);
+
+        candidate.weight += item.weight;
+
+      }
+
+    }
+
+  }
+
+  const checked = [...candidates.values()]
+
+    .sort(
+      (a, b) => b.weight - a.weight
+    )
+
+    .slice(0, MAX_PLAYERS);
+
+  const players = [];
+
+  const playerDiagnostics = [];
+
+  let verifiedCount = 0;
+
+  for (let i = 0; i < checked.length; i += 3) {
+
+    const results = await Promise.all(
+
+      checked.slice(i, i + 3).map(async c => {
+
+        const player = await findPlayer(
+          c.name, origin, ctx
+        );
+
+        if (!player) {
+
+          playerDiagnostics.push({
+
+            name: c.name,
+
+            status: "NOT_VERIFIED"
+
+          });
+
+          return null;
+
+        }
+
+        verifiedCount++;
+
+        const related = c.articles
+
+          .filter(
+            article => direction(player, article)
+          )
+
+          .sort(
+            (a, b) =>
+              Date.parse(b.date) -
+              Date.parse(a.date)
+          );
+
+        if (!related.length) {
+
+          playerDiagnostics.push({
+
+            name: player.name,
+
+            status: "FILTERED",
+
+            club: player.club
+
+          });
+
+          return null;
+
+        }
+
+        const latest = related[0];
+
+        const point = score(
+
+          latest.title + " " +
+          latest.description
+
+        );
+
+        const sources = [...new Set(
+
+          related.map(a => a.source)
+
+        )];
+
+        const journalists = [...new Set(
+
+          related.flatMap(a => a.reporters || [])
+
+        )];
+
+        playerDiagnostics.push({
+
+          name: player.name,
+
+          status: "MATCHED",
+
+          type: "in",
+
+          club: player.club
+
+        });
+
+        return {
+
+          ...player,
+
+          percent: point,
+
+          status: status(point),
+
+          type: "in",
+
+          isNew:
+            Date.now() -
+            Date.parse(latest.date) < DAY,
+
+          title: latest.title,
+
+          originalTitle: latest.originalTitle,
+
+          description: latest.description,
+
+          url: latest.url,
+
+          source: latest.source,
+
+          date: latest.date,
+
+          flag: latest.flag,
+
+          country: latest.country,
+
+          countryName: latest.countryName,
+
+          language: latest.language,
+
+          translated: false,
+
+          romano: related.some(a => a.romano),
+
+          reporters: journalists,
+
+          sources,
+
+          sourceCount: sources.length,
+
+          newsCount: related.length,
+
+          articles: related.slice(0, 6)
+
+        };
+
+      })
+
+    );
+
+    players.push(
+      ...results.filter(Boolean)
+    );
+
+  }
+
+  const finalPlayers = [...new Map(
+
+    players.map(p => [
+
+      norm(p.name), p
+
+    ])
+
+  ).values()]
+
+    .sort(
+      (a, b) =>
+        b.percent - a.percent ||
+        b.sourceCount - a.sourceCount
+    );
+
+  const diagnostics = feeds.map(
+    ({news, ...f}) => f
+  );
+
+  return {
+
+    version: VERSION,
+
+    edition: "GLOBAL STABLE ENGINE",
+
+    team: "Galatasaray",
+
+    updated: new Date().toISOString(),
+
+    stale: false,
+
+    playersStale: false,
+
+    translationEnabled: false,
+
+    verificationStatus:
+      verifiedCount
+        ? "OK"
+        : "NO_MATCH_OR_SERVICE_ERROR",
+
+    warning:
+      !verifiedCount && checked.length
+        ? "Yeni futbolcu profilleri doğrulanamadı."
+        : "",
+
+    players: finalPlayers,
+
+    news,
+
+    diagnostics,
+
+    sources: diagnostics,
+
+    playerDiagnostics,
+
+    stats: {
+
+      searchQueries: SOURCES.length,
+
+      workingQueries: feeds.filter(
+        f => f.status === "OK"
+      ).length,
+
+      scannedNews: allNews.length,
+
+      uniqueNews: news.length,
+
+      domesticNews: news.filter(
+        n => n.country === "TR"
+      ).length,
+
+      foreignNews: news.filter(
+        n => n.country !== "TR"
+      ).length,
+
+      translatedNews: 0,
+
+      romanoNews: news.filter(
+        n => n.romano
+      ).length,
+
+      matchedPlayers: finalPlayers.length,
+
+      verifiedCount
+
+    },
+
+    candidateCount: candidates.size,
+
+    checkedNames: checked.map(c => c.name),
+
+    matchedCount: finalPlayers.length
+
+  };
+}
+
+/* ESKI VERI KORUMA */
+
+function freshBackup(old) {
+
+  const fresh = p => {
+
+    const time = Date.parse(p.date);
+
+    return Number.isFinite(time) &&
+      Date.now() - time < LIMIT &&
+      time <= Date.now() + 3600000;
+
+  };
+
+  const players = (old.players || [])
+    .filter(fresh);
+
+  const news = (old.news || [])
+    .filter(fresh);
+
+  return {
+
+    ...old,
+
+    stale: true,
+
+    players,
+
+    news,
+
+    matchedCount: players.length,
+
+    stats: {
+
+      ...old.stats,
+
+      matchedPlayers: players.length,
+
+      uniqueNews: news.length,
+
+      domesticNews: news.filter(
+        n => n.country === "TR"
+      ).length,
+
+      foreignNews: news.filter(
+        n => n.country !== "TR"
+      ).length
+
+    }
+
+  };
+}
+
+/* JSON CIKISI */
+
+function json(data, code = 200) {
+
+  return new Response(
+
+    JSON.stringify(data, null, 2),
+
+    {
+
+      status: code,
+
+      headers: {
+
+        ...HEADERS,
+
+        "Cache-Control": "no-store"
+
+      }
+
+    }
+
+  );
+}
+
+/* CLOUDFLARE WORKER */
+
+export default {
+
+  async fetch(request, env, ctx) {
+
+    const url = new URL(request.url);
+
+    const origin = url.origin;
+
+    if (request.method === "OPTIONS") {
+
+      return new Response(null, {
+
+        headers: HEADERS
+
+      });
+
+    }
+
+    if (request.method !== "GET") {
+
+      return json({
+
+        error: "Method not allowed"
+
+      }, 405);
+
+    }
+
+    /* SAGLIK KONTROLU */
+
+    if (url.pathname === "/health") {
+
+      return json({
+
+        status: "AKTIF",
+
+        version: VERSION,
+
+        queries: SOURCES.length,
+
+        api: "/api",
+
+        test: "/test",
+
+        primary: "Wikipedia",
+
+        fallback: "TheSportsDB",
+
+        translation: false
+
+      });
+
+    }
+
+    /* KAYNAK TESTI */
+
+    if (url.pathname === "/test") {
+
+      const feeds = await allFeeds();
+
+      const [w, s] = await Promise.all([
+
+        wiki("Victor Osimhen"),
+
+        sports("Victor Osimhen")
+
+      ]);
+
+      return json({
+
+        version: VERSION,
+
+        sources: feeds.map(
+
+          ({news, ...f}) => f
+
+        ),
+
+        verification: {
+
+          Wikipedia: w ? "OK" : "ERROR",
+
+          TheSportsDB:
+            s ? "OK" : "NO_MATCH_OR_ERROR"
+
+        },
+
+        testPlayer: w || s
+
+      });
+
+    }
+
+    if (url.pathname !== "/api") {
+
+      return new Response(
+
+        "GSHD V13.1 GLOBAL STABLE AKTIF"
+
+      );
+
+    }
+
+    const key = origin + "/cache131";
+
+    const backup = origin + "/backup131";
+
+    try {
+
+      const cached = await read(key);
+
+      if (cached) {
+
+        return json(cached);
+
+      }
+
+      const old = await read(backup);
+
+      const data = await collect(origin, ctx);
+
+      if (!data.news.length && old) {
+
+        return json({
+
+          ...freshBackup(old),
+
+          warning:
+            "Haber kaynakları geçici olarak erişilemiyor.",
+
+          diagnostics: data.diagnostics
+
+        });
+
+      }
+
+      if (
+
+        !data.players.length &&
+
+        !data.stats.verifiedCount &&
+
+        old?.players?.length
+
+      ) {
+
+        data.players = freshBackup(old)
+
+          .players.filter(p => p.verified);
+
+        data.playersStale = !!data.players.length;
+
+        data.matchedCount = data.players.length;
+
+        data.stats.matchedPlayers =
+          data.players.length;
+
+      }
+
+      if (data.news.length) {
+
+        ctx.waitUntil(
+
+          Promise.all([
+
+            save(key, data, 900),
+
+            save(backup, data, 172800)
+
+          ])
+
+        );
+
+      }
+
+      return json(data);
+
+    } catch (error) {
+
+      const old = await read(backup);
+
+      if (old) {
+
+        return json({
+
+          ...freshBackup(old),
+
+          warning: String(error.message || error)
+
+        });
+
+      }
+
+      return json({
+
+        version: VERSION,
+
+        updated: new Date().toISOString(),
+
+        error: String(error.message || error),
+
+        players: [],
+
+        news: []
+
+      }, 503);
+
+    }
+
+  }
+
+};
