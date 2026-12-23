@@ -2,11 +2,7 @@
 # PatronYT M3U Playlist - Generated: 2026-12-22 18:11:12
 # YouTube Channels: 115 | External: 125 | Total: 240
 
-#EXTINF:-1 tvg-id="patr0nListe" tvg-name="patr0n - patr0n" group-title="patr0n - Listeyi minimum günde 1 defa güncelleyin",patr0n - patr0n
-https://patr0npatr0npatr0n.patr0n
 
-#EXTINF:-1 tvg-id="testkanalkanal" tvg-name="haberçoklutest" group-title="patr0n - Listeyi minimum günde 1 defa güncelleyin",haberçoklutest
-http://87.121.104.29:8001/?id=246261&token=845e27c65154b8888c78f2881a08b6c1
 
 #EXTINF:-1 tvg-id="trt1" tvg-name="TRT 1 -A-" tvg-logo="https://a.psrectv80.xyz/uploads/cache/channel_thumb/uploads/jpg/14f516e981f4bc0961c5a162665814bf.jpg" group-title="Ulusal",TRT 1 -A-
 https://tv-trt1.medya.trt.com.tr/master.m3u8
