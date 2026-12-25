@@ -1,4 +1,12 @@
 ﻿#EXTM3U
+#EXTINF:0 type="video" tvg-logo="https://image.tmdb.org/t/p/w400/cdxZjP0S2K1FGO3NiXbQAM6TqwS.jpg" group-title="💥 Dexter Resurrection",[8.5] Dexter Resurrection S02E08 - TR Dublaj
+https://storage.diziyou.love/episodes/124518_tr/720p.m3u8
+#EXTINF:0 type="video" tvg-logo="https://image.tmdb.org/t/p/w400/cdxZjP0S2K1FGO3NiXbQAM6TqwS.jpg" group-title="💥 Dexter Resurrection",[8.5] Dexter Resurrection S02E09 - TR Altyazılı
+#EXTVLCOPT:sub-file=https://storage.diziyou.love/subtitles/124519xx/tr.vtt
+https://storage.diziyou.love/episodes/124519xx/720p.m3u8
+#EXTINF:0 type="video" tvg-logo="https://image.tmdb.org/t/p/w400/cdxZjP0S2K1FGO3NiXbQAM6TqwS.jpg" group-title="💥 Dexter Resurrection",[8.5] Dexter Resurrection S02E10 - TR Altyazılı
+#EXTVLCOPT:sub-file=https://storage.diziyou.love/subtitles/124520x/tr.vtt
+https://storage.diziyou.love/episodes/124520x/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/harry-potter.webp" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 1. Bölüm
 https://storage.diziyou.love/episodes/189101_tr/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/harry-potter.webp" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 2. Bölüm
