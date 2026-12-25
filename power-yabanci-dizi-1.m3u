@@ -1,4 +1,8 @@
 ﻿#EXTM3U
+#EXTINF:0 type="video" tvg-logo="https://static.birgun.net/resim/content/2026/11/02/harry-potter-dizisi-ne-zaman-cikacak-hbo-harry-potter-dizisinin-1-sezon-1-bolum-tarihini-duyurdu.jpg" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 1. Bölüm
+https://storage.diziyou.love/episodes/189101_tr/720p.m3u8
+#EXTINF:0 type="video" tvg-logo="https://static.birgun.net/resim/content/2026/11/02/harry-potter-dizisi-ne-zaman-cikacak-hbo-harry-potter-dizisinin-1-sezon-1-bolum-tarihini-duyurdu.jpg" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 2. Bölüm
+https://storage.diziyou.love/episodes/189102_tr/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/the-devils-hour.webp" group-title="💢Şeytanın Saati",Şeytanın Saati 1. Sezon 1. Bölüm
 https://storage.diziyou.love/episodes/107001_tr/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/the-devils-hour.webp" group-title="💢Şeytanın Saati",Şeytanın Saati 1. Sezon 2. Bölüm
@@ -43,10 +47,6 @@ https://storage.diziyou.love/episodes/124519xx/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://image.tmdb.org/t/p/w400/cdxZjP0S2K1FGO3NiXbQAM6TqwS.jpg" group-title="💥 Dexter Resurrection",[8.5] Dexter Resurrection S02E10 - TR Altyazılı
 #EXTVLCOPT:sub-file=https://storage.diziyou.love/subtitles/124520x/tr.vtt
 https://storage.diziyou.love/episodes/124520x/720p.m3u8
-#EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/harry-potter.webp" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 1. Bölüm
-https://storage.diziyou.love/episodes/189101_tr/720p.m3u8
-#EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/harry-potter.webp" group-title="⚡ Harry Potter",Harry Potter**1. Sezon 2. Bölüm
-https://storage.diziyou.love/episodes/189102_tr/720p.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/infaz-listesi.webp" group-title="💥 İnfaz Listesi",İnfaz Listesi**1. Sezon 1. Bölüm
 https://storage.diziyou.love/episodes/72001_tr/play.m3u8
 #EXTINF:0 type="video" tvg-logo="https://cdn.diziyou.love/wp-content/uploads/posters/infaz-listesi.webp" group-title="💥 İnfaz Listesi",İnfaz Listesi**1. Sezon 2. Bölüm
