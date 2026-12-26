@@ -1,0 +1,117 @@
+#EXTM3U
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",beIN Sports 1
+https://one.st23.lol/hls/bs1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",beIN Sports 2
+https://one.st23.lol/hls/bs2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",beIN Sports 3
+https://one.st23.lol/hls/bs3/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",beIN Sports 4
+https://one.st23.lol/hls/bs4/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",beIN Sports Haber
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/bshaber/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",S Sport 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/ss11/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",S Sport 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/ss2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Spor Smart 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://lord.mariuannastluisborg.autos/smart1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Spor Smart 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://lord.mariuannastluisborg.autos/smart2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Eurosport 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://lord.mariuannastluisborg.autos/euro11/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Eurosport 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://lord.mariuannastluisborg.autos/euro22/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Tivibu Spor 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/t1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Tivibu Spor 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/t2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Tivibu Spor 3
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/t3/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",TRT Spor HD
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://trt.daioncdn.net/trtspor/master.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",A Spor HD
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/aspor/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Animal Planet
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/animal/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Sky Sports F1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/skyf1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Sky Sports Main Event
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/skymain/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Sky Sports Football
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/skyfb/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Sky Sports Action
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/skyact/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",TNT Sports 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/tnt1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",TNT Sports 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/tnt2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",DAZN 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/dazn1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",DAZN 2
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/dazn2/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",ESPN 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/espn1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",Sky Sport 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/skys1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",UFC Fight Pass
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/ufc1/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",DAZN UFC 1
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://one.st23.lol/hls/daznufc/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://r.resimlink.com/0tRyQiz.png" group-title="BASGAN SPORT",NBA TV
+#EXTVLCOPT:http-user-agent=okhttp/4.12.0
+https://lord.mariuannastluisborg.autos/yayinnbatv/index.m3u8
